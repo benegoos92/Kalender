@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mittelamerika Reiseplaner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🌎 Mittelamerika Reiseplaner</h1>
+  <p class="subtitle">Mexiko → Belize → El Salvador → Honduras → Nicaragua → Costa Rica → Panama</p>
+</header>
+
+<main>
+  <section id="overview">
+    <h2>Übersicht & Reihenfolge</h2>
+    <p>Ziehe Länder per Drag & Drop um die Reihenfolge zu ändern, oder bearbeite die Details direkt in den Karten.</p>
+    <div id="country-list"></div>
+    <button id="add-country" class="btn-add">+ Land hinzufügen</button>
+  </section>
+</main>
+
+<!-- Templates -->
+<template id="country-template">
+  <div class="country-card" draggable="true">
+    <div class="country-header">
+      <span class="drag-handle" title="Verschieben">⠿</span>
+      <input class="country-name" type="text" placeholder="Land">
+      <input class="country-dates" type="text" placeholder="z.B. 5 Tage / 12.-17. Juli">
+      <button class="btn-remove country-remove" title="Land entfernen">✕</button>
+      <button class="btn-toggle" title="Auf-/Zuklappen">▾</button>
+    </div>
+    <div class="country-body">
+      <div class="travel-info">
+        <label>🚌 Anreise / Transport ins Land</label>
+        <textarea class="country-transport" placeholder="z.B. Bus von Cancún nach Belize City, ca. 4h, ADO Bus"></textarea>
+      </div>
+      <h3>Orte / Stationen</h3>
+      <div class="place-list"></div>
+      <button class="btn-add btn-add-place">+ Ort hinzufügen</button>
+    </div>
+  </div>
+</template>
+
+<template id="place-template">
+  <div class="place-card" draggable="true">
+    <div class="place-header">
+      <span class="drag-handle" title="Verschieben">⠿</span>
+      <input class="place-name" type="text" placeholder="Ort / Region (z.B. Tulum)">
+      <input class="place-dates" type="text" placeholder="Dauer (z.B. 3 Nächte)">
+      <button class="btn-remove place-remove" title="Ort entfernen">✕</button>
+    </div>
+    <div class="place-grid">
+      <div class="field">
+        <label>🚐 Weiterreise (von vorherigem Ort hierher)</label>
+        <textarea class="place-transport" placeholder="z.B. Shuttle-Bus, 3h, $15"></textarea>
+      </div>
+      <div class="field">
+        <label>🏨 Unterkunft</label>
+        <textarea class="place-stay" placeholder="Name, Typ (Hostel/Hotel), Preis, Link..."></textarea>
+      </div>
+      <div class="field full">
+        <label>🎯 Aktivitäten & Highlights</label>
+        <textarea class="place-activities" placeholder="z.B. Strand, Tagesausflug zu den Ruinen, Schnorcheltour..."></textarea>
+      </div>
+      <div class="field full">
+        <label>📝 Notizen</label>
+        <textarea class="place-notes" placeholder="Sonstiges..."></textarea>
+      </div>
+    </div>
+  </div>
+</template>
+
+<footer>
+  <button id="export-btn" class="btn-secondary">⬇ Export (JSON)</button>
+  <label class="btn-secondary file-label">⬆ Import (JSON)
+    <input type="file" id="import-input" accept="application/json" hidden>
+  </label>
+  <button id="reset-btn" class="btn-secondary danger">↺ Auf Standard zurücksetzen</button>
+  <span class="save-status" id="save-status"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
