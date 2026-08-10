@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Immobiliensuche Stuttgart – Einstellungen</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="immobiliensuche.css">
+</head>
+<body>
+<header>
+  <h1>🏠 Immobiliensuche Stuttgart</h1>
+  <p class="subtitle">Suchfilter für die tägliche Immobilien-Recherche im Umkreis von Stuttgart</p>
+  <nav class="top-nav">
+    <a href="index.html">🌎 Reiseplaner</a>
+    <a href="immobiliensuche.html" class="active">🏠 Immobiliensuche</a>
+  </nav>
+</header>
+
+<main>
+  <section id="info-box" class="info-box">
+    <p>
+      Diese Einstellungen werden lokal in <strong>diesem Browser</strong> gespeichert (kein Server im Hintergrund).
+      Der tägliche Such-Agent liest sie nicht automatisch aus – klicke nach dem Anpassen auf
+      <strong>„Konfiguration kopieren“</strong> und füge den Text im Chat mit Claude ein, damit die tägliche
+      Routine entsprechend aktualisiert wird.
+    </p>
+  </section>
+
+  <form id="filter-form">
+    <fieldset>
+      <legend>📍 Standort &amp; Umkreis</legend>
+      <div class="field-grid">
+        <div class="field">
+          <label for="zentrum">Zentrum (Stadt/Ort)</label>
+          <input type="text" id="zentrum" placeholder="z.B. Stuttgart">
+        </div>
+        <div class="field">
+          <label for="umkreis">Umkreis (km)</label>
+          <input type="number" id="umkreis" min="1" max="100" step="1" placeholder="z.B. 20">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>🏘️ Objektart</legend>
+      <div class="checkbox-row">
+        <label class="checkbox-label"><input type="checkbox" id="typ-haus"> Haus</label>
+        <label class="checkbox-label"><input type="checkbox" id="typ-wohnung"> Wohnung</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>💶 Kaufpreis</legend>
+      <div class="field-grid">
+        <div class="field">
+          <label for="preis-von">von (€)</label>
+          <input type="number" id="preis-von" min="0" step="1000" placeholder="optional">
+        </div>
+        <div class="field">
+          <label for="preis-bis">bis (€)</label>
+          <input type="number" id="preis-bis" min="0" step="1000" placeholder="optional">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>📐 Fläche</legend>
+      <div class="field-grid">
+        <div class="field">
+          <label for="flaeche-von">Wohnfläche von (m²)</label>
+          <input type="number" id="flaeche-von" min="0" step="5" placeholder="optional">
+        </div>
+        <div class="field">
+          <label for="flaeche-bis">Wohnfläche bis (m²)</label>
+          <input type="number" id="flaeche-bis" min="0" step="5" placeholder="optional">
+        </div>
+        <div class="field">
+          <label for="grundstueck-von">Grundstück ab (m², nur Haus)</label>
+          <input type="number" id="grundstueck-von" min="0" step="10" placeholder="optional">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>⚙️ Weitere Kriterien</legend>
+      <div class="field-grid">
+        <div class="field">
+          <label for="zimmer-min">Zimmer mindestens</label>
+          <input type="number" id="zimmer-min" min="1" step="1" placeholder="optional">
+        </div>
+        <div class="field">
+          <label for="baujahr-ab">Baujahr ab</label>
+          <input type="number" id="baujahr-ab" min="1800" max="2100" step="1" placeholder="optional">
+        </div>
+        <div class="field full">
+          <label for="notizen">Sonstige Kriterien / Ausschlüsse</label>
+          <textarea id="notizen" placeholder="z.B. kein Erdgeschoss, keine Zwangsversteigerung, Balkon gewünscht ..."></textarea>
+        </div>
+      </div>
+    </fieldset>
+  </form>
+
+  <section id="summary-box" class="summary-box">
+    <h2>Aktuelle Konfiguration</h2>
+    <pre id="summary-text"></pre>
+  </section>
+</main>
+
+<footer>
+  <button id="copy-btn" class="btn-secondary">📋 Konfiguration kopieren</button>
+  <button id="export-btn" class="btn-secondary">⬇ Export (JSON)</button>
+  <label class="btn-secondary file-label">⬆ Import (JSON)
+    <input type="file" id="import-input" accept="application/json" hidden>
+  </label>
+  <button id="reset-btn" class="btn-secondary danger">↺ Auf Standard zurücksetzen</button>
+  <span class="save-status" id="save-status"></span>
+</footer>
+
+<script src="immobiliensuche.js"></script>
+</body>
+</html>
