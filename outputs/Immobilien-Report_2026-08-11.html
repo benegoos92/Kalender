@@ -1,0 +1,455 @@
+<meta charset="UTF-8">
+<title>Immobilien-Report Stuttgart – 11.08.2026</title>
+<style>
+  :root{
+    --bg:#f5f3ef; --panel:#ffffff; --ink:#1f2523; --ink-soft:#5b6360;
+    --line:#e2ddd3; --accent:#2f5d4f; --accent-soft:#e7f0ec; --warn:#8a4a1f; --warn-soft:#faece0;
+    --danger:#9b2d2d; --danger-soft:#fbeaea; --good:#2f7d4f; --good-soft:#e7f3ea;
+    --badgeA:#2f5d4f; --badgeB:#5b4a8a; --shadow:0 2px 10px rgba(30,30,20,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#181d1b; --panel:#202624; --ink:#eae7df; --ink-soft:#a9b0ac;
+      --line:#333c38; --accent:#7fbfa2; --accent-soft:#1f2e28; --warn:#e2a96b; --warn-soft:#332619;
+      --danger:#e28a8a; --danger-soft:#331f1f; --good:#7fce9c; --good-soft:#1c2f22;
+      --badgeA:#7fbfa2; --badgeB:#b3a0e0; --shadow:0 2px 14px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#181d1b; --panel:#202624; --ink:#eae7df; --ink-soft:#a9b0ac;
+    --line:#333c38; --accent:#7fbfa2; --accent-soft:#1f2e28; --warn:#e2a96b; --warn-soft:#332619;
+    --danger:#e28a8a; --danger-soft:#331f1f; --good:#7fce9c; --good-soft:#1c2f22;
+    --badgeA:#7fbfa2; --badgeB:#b3a0e0; --shadow:0 2px 14px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box;}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;margin:0;padding:0 0 4rem 0;line-height:1.5;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem;}
+  header.hero{background:linear-gradient(135deg,var(--accent) 0%,#1d3d33 100%);color:#f4f7f5;padding:2.5rem 1.25rem 2rem;}
+  header.hero h1{margin:0 0 .35rem;font-size:1.8rem;}
+  header.hero p{margin:.15rem 0;opacity:.92;font-size:.95rem;}
+  .badgechips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;}
+  .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.3rem .75rem;font-size:.8rem;}
+  section{margin-top:2rem;}
+  h2{font-size:1.3rem;border-bottom:2px solid var(--line);padding-bottom:.4rem;margin-bottom:1rem;}
+  h3{font-size:1.05rem;margin-bottom:.5rem;}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.25rem 1.4rem;box-shadow:var(--shadow);}
+  .callout{border-radius:10px;padding:1rem 1.2rem;margin-bottom:1rem;border:1px solid var(--line);}
+  .callout.warn{background:var(--warn-soft);border-color:var(--warn);color:var(--ink);}
+  .callout.warn strong{color:var(--warn);}
+  .callout.info{background:var(--accent-soft);border-color:var(--accent);}
+  table{width:100%;border-collapse:collapse;font-size:.87rem;}
+  th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top;}
+  th{background:var(--accent-soft);}
+  .tablewrap{overflow-x:auto;}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin-bottom:.8rem;box-shadow:var(--shadow);}
+  summary{cursor:pointer;font-weight:600;font-size:1rem;}
+  a{color:var(--accent);}
+  #map{height:420px;border-radius:12px;border:1px solid var(--line);}
+  .maphint{font-size:.8rem;color:var(--ink-soft);margin-top:.4rem;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.1rem;margin-top:1rem;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;}
+  .card .imgbox{position:relative;height:170px;background:repeating-linear-gradient(45deg,var(--line),var(--line) 10px,var(--bg) 10px,var(--bg) 20px);display:flex;align-items:center;justify-content:center;}
+  .card .imgbox img{width:100%;height:100%;object-fit:cover;display:block;}
+  .card .imgbox .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;color:var(--ink-soft);font-size:.8rem;background:var(--panel);}
+  .rankbadge{position:absolute;top:.6rem;left:.6rem;background:var(--accent);color:#fff;font-weight:700;border-radius:999px;width:2.1rem;height:2.1rem;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:2;}
+  .card .body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+  .tags{display:flex;gap:.4rem;flex-wrap:wrap;}
+  .tag{font-size:.72rem;font-weight:600;padding:.2rem .55rem;border-radius:999px;}
+  .tag.pathA{background:var(--badgeA);color:#fff;}
+  .tag.pathB{background:var(--badgeB);color:#fff;}
+  .tag.kern{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);}
+  .tag.status-open{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);}
+  .price{font-size:1.15rem;font-weight:700;}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:.25rem .6rem;font-size:.82rem;color:var(--ink-soft);}
+  .facts b{color:var(--ink);}
+  .badge-sun{display:inline-block;font-size:.75rem;padding:.15rem .5rem;border-radius:6px;background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);}
+  .why{font-size:.85rem;}
+  .risk{font-size:.8rem;color:var(--danger);background:var(--danger-soft);border-radius:8px;padding:.5rem .6rem;}
+  .cta{margin-top:auto;display:inline-block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;padding:.55rem 1rem;border-radius:8px;font-weight:600;font-size:.85rem;}
+  .cta:hover{opacity:.9;}
+  .kv{display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px dashed var(--line);font-size:.88rem;}
+  .kv:last-child{border-bottom:none;}
+  footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-soft);text-align:center;}
+  code{background:var(--accent-soft);padding:.1rem .35rem;border-radius:4px;font-size:.85em;}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Immobilien-Report Stuttgart</h1>
+    <p>Recherche für Bene &amp; Jacopo — Stand 11.08.2026</p>
+    <p>Pfad A: Bestandsimmobilie ≤ 600.000 € &nbsp;·&nbsp; Pfad B: Baugrundstück + Fertighaus ≤ 650.000 € &nbsp;·&nbsp; Suchgebiet: Stuttgart (Kernstadt + alle Stadtteile)</p>
+    <div class="badgechips">
+      <span class="chip">Fertighaus-Richtwert: 2.800 €/m² (Median)</span>
+      <span class="chip">Grundstücksbudget ≤ ca. 270.000 €</span>
+      <span class="chip">0 hart-validierte Top-10-Treffer</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="summary">
+  <h2>1. Zusammenfassung</h2>
+  <div class="callout warn">
+    <strong>Wichtiger Hinweis zur Datenlage:</strong> Diese Session konnte praktisch keine externe Webseite direkt abrufen (Netzwerk-Egress-Proxy blockierte u. a. immobilo.de, stuttgart.de, ImmoScout24, Immowelt, Kleinanzeigen, alle Bankportale und zvg-portal.de mit HTTP 403 — sogar wikipedia.org war testweise blockiert). Nur die WebSearch-Funktion (KI-Zusammenfassungen von Suchergebnissen) lieferte Daten. Alle Objektangaben unten stammen aus Suchmaschinen-Snippets und sind <strong>unverifiziert</strong>, sofern nicht anders vermerkt. Fehlende Angaben wurden ehrlich als „nicht angegeben" markiert statt erfunden. Aus demselben Grund konnten keine echten Objektfotos geladen werden — alle Bildflächen zeigen den Platzhalter.
+  </div>
+  <div class="panel">
+    <p>Über alle fünf Quellenkanäle wurden ca. 25–30 Einzeltreffer aus Suchmaschinen-Snippets gesichtet (Häuser, Grundstücke, Zwangsversteigerungstermine, Bankportal-Hinweise) sowie umfangreiche allgemeine Marktdaten. <strong>Nach Anwendung der harten K.-o.-Kriterien verbleiben 0 vollständig validierte Treffer</strong> — kein Objekt konnte gleichzeitig mit bestätigtem Preis, bestätigter Wohnfläche ≥120 m², bestätigtem Baujahr ≥2011 (Pfad A) und bestätigter Lage nachgewiesen werden; meist fehlte Preis oder Baujahr, da Exposé-Seiten nicht abrufbar waren.</p>
+    <p>Zwei Gründe überlagern sich: (1) die technische Zugriffssperre verhinderte Detail-Verifikation, (2) Stuttgart ist strukturell sehr teuer — Marktdurchschnitt für ein 120-m²-Einfamilienhaus liegt bei rund <strong>830.000 €</strong>, Bodenrichtwerte bei 1.017–1.881 €/m² (Ø 1.240 €/m²), sodass ein Grundstücksbudget von ~270.000 € nur ca. 145–265 m² kauft — meist zu wenig für ein freistehendes Haus mit Garten.</p>
+    <p><strong>Fertighaus-Richtwert dieser Runde:</strong> 2.800 €/m² schlüsselfertig (Median, 1.694 Angebote/66 Anbieter, Stand 04/2026, fertighaus.de), Spanne 2.400–3.300 €/m² (musterhaus.net). Für 120 m²: 336.000 € + 10–15 % Puffer ≈ <strong>380.000 €</strong> Gesamt-Baupreis → Grundstücksbudget <strong>≤ ca. 270.000 €</strong>.</p>
+    <p><strong>Änderung ggü. Vorwoche:</strong> Kein Vergleich möglich — im Projekt-Repository liegt keine Vorwoche vor (erste Ausführung). Der Richtwert selbst ist ggü. dem zuletzt angenommenen Ausgangswert (~3.000 €/m² → 360.000 €) leicht gesunken, was das Grundstücksbudget rechnerisch von ~245.000 € auf ~270.000 € anhebt.</p>
+    <p><strong>Trend:</strong> Kommunale Bauplätze/geplante Baugebiete bieten in Stuttgart aktuell keine für Selbstbauer geeigneten Einzelgrundstücke (Höchstgebotsverfahren statt Einheimischenmodell, alle Neubaugebiete sind Geschosswohnungsbau). Zwangsversteigerungen liefern aktuell keinen budgetkonformen Haustermin.</p>
+  </div>
+</section>
+
+<section id="top">
+  <h2>2. Top-Kandidaten dieser Woche (0 hart validiert)</h2>
+  <div class="callout warn">
+    <strong>Stop-Gate:</strong> Nach strikter Anwendung der harten K.-o.-Kriterien verbleiben keine Objekte mit vollständig bestätigten Daten. Statt einer erzwungenen Top-10-Liste zeigen wir unten die besten <em>unverifizierten Leads</em> — jede Karte nennt explizit, welches Kriterium offen ist. Bitte vor jeder Entscheidung selbst gegenprüfen.
+  </div>
+
+  <div id="map"></div>
+  <p class="maphint">Pins zeigen die <strong>ungefähre</strong> Stadtteil-Lage (nicht die exakte Hausadresse, da diese aus den Snippets nicht hervorging).</p>
+
+  <div class="cards" id="cardgrid"></div>
+</section>
+
+<section id="extras">
+  <h2>3. Zusatzsektionen</h2>
+
+  <details open>
+    <summary>3.1 Zwangsversteigerungen</summary>
+    <p>Zuständig: Amtsgericht Stuttgart (Stadtteil Bad Cannstatt teils eigenständig: AG Stuttgart-Bad Cannstatt).</p>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Objektart</th><th>Ort/PLZ</th><th>Adresse</th><th>Verkehrswert</th><th>Termin</th><th>Gericht/Az.</th><th>Fläche/Baujahr</th><th>Budget-Check</th><th>Quelle</th></tr>
+      <tr><td>Einfamilienhaus</td><td>Stuttgart-Nord, 70191</td><td>Sarweystraße 60</td><td>840.000 €</td><td>21.08.2026, 07:00 (bevorstehend)</td><td>AG Stuttgart, Az. 5 K 149-23</td><td>nicht angegeben</td><td>❌ 240.000 € über Budget</td><td><a href="https://zvgscout.com/zwangsversteigerungen/kreis_08111/stuttgart" target="_blank" rel="noopener">zvgscout.com</a></td></tr>
+      <tr><td>Reihenmittelhaus + Garage</td><td>Stuttgart-Plieningen, 70599</td><td>Gerstenstraße 4b</td><td>470.000 €</td><td>19.06.2026 (verstrichen, Status unklar)</td><td>AG Stuttgart, Az. 0001 K 0043/2024</td><td>nicht angegeben</td><td>im Budget, Terminstatus ungeklärt</td><td><a href="https://zvgsuche.de/termine/Baden-W%C3%BCrttemberg/Stuttgart" target="_blank" rel="noopener">zvgsuche.de</a></td></tr>
+      <tr><td>Haus mit Einliegerwohnung</td><td>Stuttgart-Sillenbuch, 70619</td><td>Buowaldstraße 20</td><td>nicht angegeben</td><td>12.06.2026 (verstrichen)</td><td>AG Stuttgart</td><td>Grundstück 327 m², Wohnfläche 176 m²</td><td>unklar (Preis fehlt)</td><td>zvgscout.com</td></tr>
+      <tr><td>Objektart unklar</td><td>Stuttgart-Vaihingen, 70565</td><td>Bruckenäcker 20</td><td>nicht angegeben</td><td>27.11.2025 (weit verstrichen)</td><td>AG Stuttgart, Az. 0004 K 0130/2023</td><td>nicht angegeben</td><td>unklar</td><td>zvgsuche.de</td></tr>
+      <tr><td>Mehrfamilienhaus</td><td>Stuttgart-Plieningen</td><td>Lupinenstraße 11a/11b</td><td>770.000 €</td><td>18.06.2026 (verstrichen)</td><td>AG Stuttgart</td><td>nicht angegeben</td><td>❌ MFH, über Budget</td><td>zvgscout.com</td></tr>
+      <tr><td>Mehrfamilienhaus</td><td>Stuttgart</td><td>Hohenheimer Straße 46</td><td>2.100.000 €</td><td>19.06.2026 (verstrichen)</td><td>AG Stuttgart</td><td>nicht angegeben</td><td>❌ weit über Budget</td><td>zvgscout.com</td></tr>
+      <tr><td>Unbebautes Grundstück</td><td>Stuttgart, 70499 (Weilimdorf-Umfeld)</td><td>nicht angegeben</td><td>77.000 €</td><td>nicht angegeben</td><td>AG Stuttgart (vermutlich)</td><td>nicht angegeben</td><td>✅ im Grundstücksbudget, Details fehlen</td><td><a href="https://www.zvg24.net/zwangsversteigerung/stuttgart" target="_blank" rel="noopener">zvg24.net</a></td></tr>
+      <tr><td>Dreifamilienhaus + Garagen</td><td>Stuttgart, 70499</td><td>nicht angegeben</td><td>630.000 €</td><td>nicht angegeben</td><td>AG Stuttgart (vermutlich)</td><td>nicht angegeben</td><td>❌ MFH, knapp über Budget</td><td>zvg24.net</td></tr>
+    </table>
+    </div>
+    <p><strong>Fazit:</strong> Kein bestätigt bevorstehender, budgetkonformer Haustermin. Risiken: eingeschränkte Innenbesichtigung, mögliche Rechte Dritter, ggf. Räumung nötig, Bietsicherheit 10 % des Verkehrswerts, GrESt (5 %) fällt weiterhin an plus Gerichtskosten statt Notar, Zuschlag ist bindend (kein Widerruf), bei geplatzten Terminen oft Wiederholungstermin mit besseren Chancen.</p>
+    <p><strong>Dauerüberwachung:</strong>
+      <a href="https://www.zvg-portal.de/index.php?button=Termine+suchen" target="_blank" rel="noopener">zvg-portal.de</a> (BW + Amtsgericht Stuttgart/Stuttgart-Bad Cannstatt, wöchentlich manuell prüfen, kein Alarm) ·
+      <a href="https://zvg-bw.de/" target="_blank" rel="noopener">zvg-bw.de</a> ·
+      <a href="https://www.zvg.com/objekt?bl=bw&amp;showAG=true" target="_blank" rel="noopener">zvg.com</a> ·
+      <a href="https://www.zvg24.net/zwangsversteigerung/stuttgart" target="_blank" rel="noopener">zvg24.net</a> (kostenloser E-Mail-Suchagent) ·
+      <a href="https://amtsgericht-stuttgart.justiz-bw.de/pb/,Lde/3885286" target="_blank" rel="noopener">AG Stuttgart offiziell</a>
+    </p>
+  </details>
+
+  <details>
+    <summary>3.2 Kommunale Bauplätze — Status je Stadtteil</summary>
+    <p>Stuttgart betreibt <strong>kein</strong> Einheimischenmodell mit Punktesystem/Interessentenliste. Vergabe (wenn vorhanden) über <strong>Höchstgebotsverfahren</strong>. Für alle 23 Stadtbezirke (Mitte, Nord, Ost, Süd, West, Bad Cannstatt, Birkach, Botnang, Degerloch, Feuerbach, Hedelfingen, Möhringen, Mühlhausen, Münster, Obertürkheim, Plieningen, Sillenbuch, Stammheim, Untertürkheim, Vaihingen, Wangen, Weilimdorf, Zuffenhausen) gilt: <strong>kein öffentlich auffindbares Einzelangebot</strong>.</p>
+    <p>Programm „Preiswertes Wohneigentum" (bis 50 % Nachlass) ist nur über ausgewählte Bauträger bebaubar (kein Selbstbau/Fertighaus), Einkommensgrenzen ca. 57.000–95.000 €. <strong>Für die Zielgruppe nicht geeignet.</strong> baupilot.com listet keine Stuttgart-Stadt-Angebote, nur Umlandgemeinden.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Kontakt</th><th>Details</th></tr>
+      <tr><td>Team Unbebaute Grundstücke</td><td>Heustraße 1, 70174 Stuttgart · Tel. 0711 216-91402 · <a href="https://www.stuttgart.de/organigramm/verwaltungseinheit/team-unbebaute-grundstuecke" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>Grundstücksverkehr</td><td>Tel. 0711 216-91304 · grundstuecksverkehr@stuttgart.de · <a href="https://www.stuttgart.de/organigramm/verwaltungseinheit/grundstuecksverkehr" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>Formular Kaufpreisgebot</td><td><a href="https://www.stuttgart.de/item/show/152701/1/form/3533" target="_blank" rel="noopener">stuttgart.de/.../form/3533</a></td></tr>
+      <tr><td>Übersicht Rund ums Grundstück</td><td><a href="https://www.stuttgart.de/leben/bauen/rund-ums-grundstueck/index.php" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>Bürgerservice Bauen</td><td>Schwabenzentrum B2, Eberhardstraße 33, 70173 Stuttgart · Tel. 0711 216-60100</td></tr>
+    </table></div>
+  </details>
+
+  <details>
+    <summary>3.3 Vorangekündigte/geplante Baugebiete</summary>
+    <p>Die aktuelle Bauleitplanungs-Pipeline besteht praktisch ausschließlich aus Geschosswohnungsbau (Miet-/Sozialwohnungen) — kein Projekt bietet erkennbar Einzelgrundstücke für ein Fertighaus.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Zeithorizont</th><th>Baugebiet</th><th>Stadtteil</th><th>Details</th><th>Wohnform</th></tr>
+      <tr><td>Kurzfristig (&lt;2J)</td><td>Neckarpark Q5</td><td>Bad Cannstatt</td><td>103 geförderte Wohnungen, Baubeginn 04/2026</td><td>Geschosswohnungsbau</td></tr>
+      <tr><td>Kurzfristig (&lt;2J)</td><td>SWSG-Neubauprogramm 2026</td><td>Zuffenhausen, Mitte, Bad Cannstatt</td><td>diverse Mietwohnungsprojekte</td><td>Geschosswohnungsbau</td></tr>
+      <tr><td>Mittelfristig (2–5J)</td><td>Nördlich Böckinger Straße (Zu 234, IBA'27)</td><td>Zuffenhausen</td><td>ca. 5,8 ha, ~460 Wohnungen</td><td>Geschosswohnungsbau</td></tr>
+      <tr><td>Mittelfristig (2–5J)</td><td>Plieninger Straße/Hines-Areal</td><td>Möhringen</td><td>500–600 Wohnungen, nur Miete</td><td>Geschosswohnungsbau</td></tr>
+      <tr><td>Langfristig (&gt;5J/unklar)</td><td>Rosenstein-Quartier</td><td>Nordbahnhofviertel</td><td>85 ha, &gt;5.000 WE, abhängig von S21-Gleisvorfeld</td><td>überw. Geschosswohnungsbau</td></tr>
+      <tr><td>Langfristig (&gt;5J/unklar)</td><td>Mittlere Wohlfahrt</td><td>Hofen/Mühlhausen</td><td>120 WE geplant, seit Jahren kein B-Plan fertig</td><td>ungeklärt</td></tr>
+      <tr><td>Langfristig (&gt;5J/unklar)</td><td>Leonhardsvorstadt/Züblin-Areal</td><td>Wangen/Leonhardsviertel</td><td>urbane Nachverdichtung</td><td>kein EFH-Gebiet</td></tr>
+    </table></div>
+    <p>Vormerk-Weg: kein strukturiertes System bekannt — Amt für Stadtplanung und Wohnen (Eberhardstraße 10, 70173 Stuttgart) individuell kontaktieren. <strong>Empfehlung:</strong> bei fortbestehendem Pfad-B-Wunsch Suchradius auf Umlandgemeinden erwägen (Entscheidung liegt bei Bene &amp; Jacopo).</p>
+  </details>
+
+  <details>
+    <summary>3.4 Zu verifizierende Leads</summary>
+    <div class="tablewrap"><table>
+      <tr><th>Lead</th><th>Quelle</th><th>Status</th></tr>
+      <tr><td>Reihenmittelhaus Zuffenhausen/Zazenhausen, Baujahr 2012, ~194 m² Wohn-/Nutzfläche, Grundstück ~137 m²</td><td>ohne-makler.net</td><td>Bester Lead: Baujahr bestätigt, Preis fehlt</td></tr>
+      <tr><td>DHH Stammheim, 550.000 €, 145 m²</td><td>meinestadt.de (Immowelt-Spiegel)</td><td>Preis/Fläche plausibel, Baujahr fehlt</td></tr>
+      <tr><td>DHH Stammheim, 570.000 €, 157 m²</td><td>meinestadt.de (Immowelt-Spiegel)</td><td>Preis/Fläche plausibel, Baujahr fehlt</td></tr>
+      <tr><td>DHH Zazenhausen, ~154 m² über 3 Ebenen</td><td>private-immobilienangebote.de</td><td>Preis und Baujahr fehlen</td></tr>
+      <tr><td>„Immobilie kaufen Zazenhausen" ab 229.000 € (2 Angebote)</td><td>immowelt.de</td><td>Zu unspezifisch (Objektart/Adresse unklar)</td></tr>
+      <tr><td>Sparkasse-Exposé FID-F13-435-516, 70372 Stuttgart, ~1.000.000 €</td><td>immobilien.sparkasse.de</td><td>Weit über Budget</td></tr>
+      <tr><td>ZVG Grundstück 70499 (Weilimdorf-Umfeld), 77.000 €</td><td>zvg24.net</td><td>Fläche/Termin fehlen</td></tr>
+      <tr><td>„Haus Stuttgart-Wangen, 359.000 €, 167 m²"</td><td>immosuchmaschine.de (Snippet)</td><td><strong>Wahrscheinlich Datenfehler</strong> (Stadtteil-Ø 4.181 €/m² ⇒ erwartbar ~700.000 €)</td></tr>
+      <tr><td>2× „Haus Stuttgart-Nord, ~100.000–110.000 €, 100–125 m²"</td><td>immosuchmaschine.de (Snippet)</td><td>Unplausibel günstig — vermutlich Erbpacht/Datenfehler</td></tr>
+    </table></div>
+  </details>
+
+  <details>
+    <summary>3.5 Sofort-Aktionsliste</summary>
+    <ol>
+      <li>Anrufen/E-Mail: Amt für Liegenschaften und Wohnen, Team Unbebaute Grundstücke — Tel. 0711 216-91402, grundstuecksverkehr@stuttgart.de</li>
+      <li>Kontaktieren: <a href="https://www.ohne-makler.net/immobilien/haus-kaufen/baden-wurttemberg/stuttgart-zuffenhausen/" target="_blank" rel="noopener">ohne-makler.net-Inserat Zuffenhausen/Zazenhausen</a> — Preis erfragen</li>
+      <li>Öffnen &amp; Baujahr erfragen: <a href="https://www.meinestadt.de/stuttgart-stammheim-sued/immobilien/haus-kaufen" target="_blank" rel="noopener">meinestadt.de Stammheim</a></li>
+      <li>Suchagent einrichten: <a href="https://www.zvg24.net/zwangsversteigerung/stuttgart" target="_blank" rel="noopener">zvg24.net</a> — E-Mail-Alarm Haus/Grundstück, Preisobergrenze 600.000 €/270.000 €</li>
+      <li>Wöchentlich prüfen: <a href="https://www.zvg-portal.de/index.php?button=Termine+suchen" target="_blank" rel="noopener">zvg-portal.de</a></li>
+      <li>Durchsehen: <a href="https://www.ohne-makler.net/immobilien/haus-kaufen/baden-wurttemberg/stuttgart/" target="_blank" rel="noopener">ohne-makler.net Stuttgart</a> weitere Stadtteile (Weilimdorf, Feuerbach, Mühlhausen, Hedelfingen, Obertürkheim, West)</li>
+      <li>Bankportale im Browser öffnen: <a href="https://www.bw-bank.de/de/home/privatkunden/immobilien/stuttgart.html" target="_blank" rel="noopener">BW-Bank</a> · <a href="https://immobilien.sparkasse.de/immobilien/baden-wuerttemberg/stuttgart.html" target="_blank" rel="noopener">Sparkasse</a> · <a href="https://vbs.immo/immobilien" target="_blank" rel="noopener">Volksbank Stuttgart</a></li>
+      <li>Grundsatzentscheidung: Suchradius auf Umlandgemeinden ausweiten (Pfad B in Kernstadt strukturell kaum realisierbar)? Entscheidung liegt bei Bene &amp; Jacopo.</li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>3.6 Quellen-Zugänglichkeit &amp; manuelle Suchpfade</summary>
+    <p>Grundproblem dieser Runde: Netzwerk-Egress-Proxy blockierte praktisch jeden externen Domainaufruf per WebFetch. Nur WebSearch lieferte Ergebnisse (KI-Zusammenfassung, kein Rohseiten-/Bildzugriff). Folgende Links sind manuelle Suchpfade für den Nutzer:</p>
+    <div class="tablewrap"><table>
+      <tr><th>Portal</th><th>Zugänglichkeit</th><th>Manueller Suchpfad</th></tr>
+      <tr><td>immobilo.de</td><td>Blockiert (403)</td><td><a href="https://www.immobilo.de/kaufen/haus/stuttgart" target="_blank" rel="noopener">Häuser</a> · <a href="https://www.immobilo.de/kaufen/grundstueck/stuttgart" target="_blank" rel="noopener">Grundstücke</a></td></tr>
+      <tr><td>ImmoScout24</td><td>Blockiert (403)</td><td><a href="https://www.immobilienscout24.de/Suche/de/baden-wuerttemberg/stuttgart/haus-kaufen" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>Immowelt</td><td>Blockiert (403)</td><td><a href="https://www.immowelt.de/suche/kaufen/haus/baden-wurttemberg/stuttgart-70173/ad08de5241" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>Kleinanzeigen</td><td>Blockiert (403)</td><td><a href="https://www.kleinanzeigen.de/s-haus-kaufen/stuttgart/c208l9280" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>ohne-makler.net</td><td>Blockiert, Snippets nutzbar</td><td><a href="https://www.ohne-makler.net/immobilien/haus-kaufen/baden-wurttemberg/stuttgart/" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>meinestadt.de</td><td>Blockiert, Snippets nutzbar</td><td><a href="https://www.meinestadt.de/stuttgart/immobilien/haus-kaufen" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>immosuchmaschine.de</td><td>Blockiert, Snippets nutzbar</td><td><a href="https://www.immosuchmaschine.de/k/stuttgart/haus-kaufen" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>Sparkasse Immobilien</td><td>Blockiert + JS-Widget</td><td><a href="https://immobilien.sparkasse.de/immobilien/baden-wuerttemberg/stuttgart.html" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>BW-Bank</td><td>Blockiert + JS-Widget</td><td><a href="https://www.bw-bank.de/de/home/privatkunden/immobilien/stuttgart.html" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>Volksbank Stuttgart</td><td>Blockiert + JS-Widget</td><td><a href="https://vbs.immo/immobilien" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>stuttgart.de (Bauplätze)</td><td>Blockiert (403)</td><td><a href="https://www.stuttgart.de/leben/bauen/rund-ums-grundstueck/index.php" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>baupilot.com</td><td>Blockiert (403)</td><td><a href="https://www.baupilot.com" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>zvg-portal.de</td><td>Blockiert (403)</td><td><a href="https://www.zvg-portal.de/index.php?button=Termine+suchen" target="_blank" rel="noopener">Link</a></td></tr>
+      <tr><td>zvg24.net</td><td>Blockiert, Snippets nutzbar</td><td><a href="https://www.zvg24.net/zwangsversteigerung/stuttgart" target="_blank" rel="noopener">Link</a></td></tr>
+    </table></div>
+  </details>
+
+  <details>
+    <summary>3.7 Diese Woche knapp verpasst / grenzwertig</summary>
+    <div class="tablewrap"><table>
+      <tr><th>Objekt</th><th>Gerissenes Kriterium</th><th>Detail</th></tr>
+      <tr><td>ZVG Sarweystraße 60, Stuttgart-Nord</td><td>Preis</td><td>Verkehrswert 840.000 € — 240.000 € über Budget; Termin 21.08.2026</td></tr>
+      <tr><td>Sparkasse-Exposé 70372 Stuttgart</td><td>Preis</td><td>~1.000.000 € — deutlich über Budget</td></tr>
+      <tr><td>ZVG Dreifamilienhaus 70499</td><td>Objektart + Preis</td><td>Mehrfamilienhaus, 630.000 € — knapp über Budget und falscher Typ</td></tr>
+      <tr><td>Marktdurchschnitt Stuttgart EFH 120 m²</td><td>Preis (strukturell)</td><td>⌀ ca. 830.000 € laut Suchindex</td></tr>
+    </table></div>
+  </details>
+
+</section>
+
+<section id="richtwert">
+  <h2>4. Fertighaus-Richtwert — Rechenweg</h2>
+  <div class="panel">
+    <div class="kv"><span>Median schlüsselfertig €/m²</span><b>2.800 €/m² (fertighaus.de)</b></div>
+    <div class="kv"><span>Spanne gesamt</span><b>2.400–3.300 €/m² (musterhaus.net)</b></div>
+    <div class="kv"><span>Mittlere 50 % der Angebote</span><b>2.450–3.130 €/m²</b></div>
+    <div class="kv"><span>Gehobene Ausstattung</span><b>3.500–4.200 €/m²</b></div>
+    <div class="kv"><span>Hauspreis 120 m² (Median)</span><b>336.000 €</b></div>
+    <div class="kv"><span>Puffer 10–15 % (Bodenplatte/Keller, Außenanlagen, Erschließung, Baunebenkosten)</span><b>+34.000–50.000 €</b></div>
+    <div class="kv"><span>Realistischer Gesamt-Baupreis 120 m²</span><b>~370.000–386.000 €</b></div>
+    <div class="kv"><span>Verbleibendes Grundstücksbudget (650.000 € − ~380.000 €)</span><b>≤ ca. 270.000 €</b></div>
+    <p style="margin-top:1rem;">Regionaler Beleg (Bodenrichtwerte Stuttgart): einfache Lage 1.017 €/m², mittlere Lage 1.240 €/m², gefragte Lage 1.881 €/m² (immoportal.com). Bei 270.000 € Budget ergibt sich rechnerisch eine Grundstücksgröße von nur ~145–265 m² — deutlich kleiner als der übliche Zuschnitt für ein freistehendes EFH mit Garten (meist 400–800 m² in Stuttgart). <strong>Pfad B ist in Stuttgart-Kernstadt bei diesem Budget strukturell kaum realisierbar</strong>, außer bei sehr kleinen Reihenhaus-/Lückengrundstücken.</p>
+  </div>
+</section>
+
+<section id="nebenkosten">
+  <h2>5. Kaufnebenkosten (geschätzt, Baden-Württemberg)</h2>
+  <div class="panel">
+    <ul>
+      <li>Grunderwerbsteuer: 5,0 % (bei reinem Grundstückskauf nur auf Grundstückspreis; bei Bauträger-Komplettpaketen ggf. Gesamtpreis)</li>
+      <li>Notar/Grundbuch: ca. 1,5–2,0 %</li>
+      <li>Maklerprovision: variabel, in BW oft ~3,57 % inkl. MwSt. je Seite — bei den Leads oben überwiegend „nicht angegeben"</li>
+      <li>Kommunale Bauplätze i. d. R. provisionsfrei; ZVG: keine Notarkosten, aber Gerichtskosten</li>
+    </ul>
+    <p>Beispiel DHH Stammheim 550.000 €: GrESt 27.500 € + Notar/Grundbuch (Ø1,75 %) 9.625 € ≈ <strong>37.100 €</strong> zzgl. ggf. unbekannter Maklerprovision.<br>Beispiel DHH Stammheim 570.000 €: GrESt 28.500 € + Notar/Grundbuch 9.975 € ≈ <strong>38.475 €</strong>.</p>
+  </div>
+</section>
+
+<footer>
+  Erstellt am 11.08.2026 · Diese Recherche basiert überwiegend auf Suchmaschinen-Snippets aufgrund technischer Zugriffsbeschränkungen dieser Session (siehe Abschnitt 1 und 3.6). Alle Angaben ohne Gewähr — vor jeder Entscheidung Originalquelle prüfen.
+</footer>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script>
+(function(){
+  'use strict';
+
+  var leads = [
+    {
+      rank: 1,
+      pfad: 'A',
+      pfadLabel: 'Pfad A',
+      quelle: 'frei (ohne-makler.net)',
+      titel: 'Reihenmittelhaus',
+      ort: 'Stuttgart-Zuffenhausen/Zazenhausen',
+      kern: true,
+      preis: 'nicht angegeben',
+      flaeche: 'ca. 194 m² Wohn-/Nutzfläche, Grundstück ca. 137 m²',
+      baujahr: '2012 (bestätigt)',
+      abendsonne: 'unklar — keine exakte Adresse verfügbar',
+      garten: 'nicht angegeben',
+      warum: 'Einziger Lead mit bestätigtem Baujahr innerhalb der 15-Jahres-Grenze. Wohnfläche-Anteil an den 194 m² Wohn-/Nutzfläche nicht eindeutig.',
+      risiko: 'Preis unbekannt — Budget-Kriterium nicht prüfbar. Vor Kontakt keine Kaufentscheidung möglich.',
+      link: 'https://www.ohne-makler.net/immobilien/haus-kaufen/baden-wurttemberg/stuttgart-zuffenhausen/',
+      lat: 48.829, lon: 9.171,
+      offen: 'Preis unbekannt'
+    },
+    {
+      rank: 2,
+      pfad: 'A',
+      pfadLabel: 'Pfad A',
+      quelle: 'zu verifizieren (meinestadt/Immowelt-Spiegel)',
+      titel: 'Doppelhaushälfte',
+      ort: 'Stuttgart-Stammheim',
+      kern: true,
+      preis: '550.000 €',
+      flaeche: '145 m² Wohnfläche',
+      baujahr: 'nicht angegeben',
+      abendsonne: 'unklar — keine exakte Adresse verfügbar',
+      garten: 'nicht angegeben',
+      warum: 'Preis und Fläche liegen im Zielrahmen, aber Baujahr fehlt — laut Kriterienkatalog kein gültiger Pfad-A-Treffer ohne Bestätigung.',
+      risiko: 'Baujahr unbestätigt. Spiegel-Quelle (meinestadt = Immowelt-Netzwerk) — Original bei Immowelt gegenprüfen.',
+      link: 'https://www.meinestadt.de/stuttgart-stammheim-sued/immobilien/haus-kaufen',
+      lat: 48.842, lon: 9.193,
+      offen: 'Baujahr unbestätigt'
+    },
+    {
+      rank: 3,
+      pfad: 'A',
+      pfadLabel: 'Pfad A',
+      quelle: 'zu verifizieren (meinestadt/Immowelt-Spiegel)',
+      titel: 'Doppelhaushälfte',
+      ort: 'Stuttgart-Stammheim',
+      kern: true,
+      preis: '570.000 €',
+      flaeche: '157 m² Wohnfläche',
+      baujahr: 'nicht angegeben',
+      abendsonne: 'unklar — keine exakte Adresse verfügbar',
+      garten: 'nicht angegeben',
+      warum: 'Wie Platz 2: Preis/Fläche plausibel, Baujahr offen.',
+      risiko: 'Baujahr unbestätigt, Spiegel-Quelle.',
+      link: 'https://www.meinestadt.de/stuttgart-stammheim-sued/immobilien/haus-kaufen',
+      lat: 48.8435, lon: 9.1945,
+      offen: 'Baujahr unbestätigt'
+    },
+    {
+      rank: 4,
+      pfad: 'B',
+      pfadLabel: 'Pfad B',
+      quelle: 'Zwangsversteigerung',
+      titel: 'Unbebautes Grundstück',
+      ort: 'Stuttgart 70499 (Weilimdorf-Umfeld)',
+      kern: true,
+      preis: 'Verkehrswert 77.000 €',
+      flaeche: 'nicht angegeben',
+      baujahr: '—',
+      abendsonne: 'unklar — keine Adresse/kein Lageplan verfügbar',
+      garten: 'nicht angegeben (unbebaut)',
+      warum: 'Preis liegt weit unter dem Grundstücksbudget von 270.000 € — größtes finanzielles Potenzial, aber praktisch keine Details verifizierbar.',
+      risiko: 'Fläche, genauer Ort und Termin unbekannt. Zusätzlich alle üblichen ZVG-Risiken (Besichtigung, Bietsicherheit 10%, Gerichtskosten statt Notar).',
+      link: 'https://www.zvg24.net/zwangsversteigerung/stuttgart',
+      lat: 48.810, lon: 9.119,
+      offen: 'Fläche, Ort, Termin unbekannt'
+    },
+    {
+      rank: 5,
+      pfad: 'A',
+      pfadLabel: 'Pfad A',
+      quelle: 'zu verifizieren (private-immobilienangebote.de)',
+      titel: 'Doppelhaushälfte',
+      ort: 'Stuttgart-Zazenhausen',
+      kern: true,
+      preis: 'nicht angegeben',
+      flaeche: '154 m² über 3 Ebenen',
+      baujahr: 'nicht angegeben',
+      abendsonne: 'unklar — keine exakte Adresse verfügbar',
+      garten: 'nicht angegeben',
+      warum: 'Plausible Größe in gefragtem Stadtteil, aber weder Preis noch Baujahr bekannt.',
+      risiko: 'Preis und Baujahr unbekannt — beide Budget- und Alterskriterien nicht prüfbar.',
+      link: 'https://www.private-immobilienangebote.de/immobilien-stuttgart-zazenhausen',
+      lat: 48.828, lon: 9.169,
+      offen: 'Preis und Baujahr unbekannt'
+    }
+  ];
+
+  function esc(s){
+    var d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function renderCards(){
+    var grid = document.getElementById('cardgrid');
+    var html = '';
+    for (var i = 0; i < leads.length; i++){
+      var o = leads[i];
+      var pathClass = o.pfad === 'A' ? 'pathA' : 'pathB';
+      html += '<div class="card">';
+      html += '<div class="imgbox"><div class="rankbadge">' + o.rank + '</div>';
+      html += '<div class="placeholder"><span>&#128247;</span><span>kein Inserats-Foto verfügbar</span></div>';
+      html += '</div>';
+      html += '<div class="body">';
+      html += '<div class="tags">';
+      html += '<span class="tag ' + pathClass + '">' + esc(o.pfadLabel) + '</span>';
+      html += '<span class="tag kern">' + (o.kern ? 'Kernort' : 'Nachbarort') + '</span>';
+      html += '<span class="tag status-open">offen: ' + esc(o.offen) + '</span>';
+      html += '</div>';
+      html += '<h3>' + esc(o.titel) + ' — ' + esc(o.ort) + '</h3>';
+      html += '<div class="price">' + esc(o.preis) + '</div>';
+      html += '<div class="facts">';
+      html += '<div><b>Fläche:</b> ' + esc(o.flaeche) + '</div>';
+      html += '<div><b>Baujahr:</b> ' + esc(o.baujahr) + '</div>';
+      html += '<div><b>Garten:</b> ' + esc(o.garten) + '</div>';
+      html += '<div><b>Quelle:</b> ' + esc(o.quelle) + '</div>';
+      html += '</div>';
+      html += '<div><span class="badge-sun">Abendsonne: ' + esc(o.abendsonne) + '</span></div>';
+      html += '<div class="why"><b>Warum gelistet:</b> ' + esc(o.warum) + '</div>';
+      html += '<div class="risk"><b>Risiko/Offener Punkt:</b> ' + esc(o.risiko) + '</div>';
+      html += '<a class="cta" href="' + o.link + '" target="_blank" rel="noopener">Zur Quelle &#8594;</a>';
+      html += '</div></div>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function renderMap(){
+    var mapEl = document.getElementById('map');
+    if (typeof L === 'undefined'){
+      mapEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--ink-soft);text-align:center;padding:1rem;">Kartenmodul (Leaflet) konnte nicht geladen werden. Bitte die Adressen manuell auf einer Kartenseite Ihrer Wahl nachschlagen.</div>';
+      return;
+    }
+    try {
+      var map = L.map('map').setView([48.792, 9.155], 11);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; OpenStreetMap-Mitwirkende'
+      }).addTo(map);
+
+      var icon = function(rank, color){
+        return L.divIcon({
+          html: '<div style="background:' + color + ';color:#fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);">' + rank + '</div>',
+          className: '',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+      };
+
+      for (var i = 0; i < leads.length; i++){
+        var o = leads[i];
+        var color = o.pfad === 'A' ? '#2f5d4f' : '#5b4a8a';
+        var marker = L.marker([o.lat, o.lon], {icon: icon(o.rank, color)}).addTo(map);
+        var popupHtml = '<b>' + esc(o.rank) + '. ' + esc(o.titel) + '</b><br>' + esc(o.ort) + ' (ungefähre Lage)<br>' + esc(o.preis) + '<br><a href="' + o.link + '" target="_blank" rel="noopener">Zur Quelle</a>';
+        marker.bindPopup(popupHtml);
+      }
+    } catch (err){
+      mapEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--ink-soft);text-align:center;padding:1rem;">Karte konnte nicht gerendert werden (' + esc(String(err && err.message ? err.message : err)) + ').</div>';
+    }
+  }
+
+  renderCards();
+  renderMap();
+})();
+</script>
